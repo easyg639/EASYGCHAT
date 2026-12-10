@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Create account · EasyChat</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="/"><span class="brand-mark">e</span><span>easychat</span></a>
+    <p class="eyebrow">YOUR PEOPLE, ONE PLACE</p>
+    <h1>Let's get you connected.</h1>
+    <p class="muted">Create your free account to join the conversation.</p>
+    <form id="auth-form" data-action="register">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" required>
+      <small>3–24 letters, numbers, dots, dashes, or underscores.</small>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required>
+      <small>Use at least 10 characters.</small>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="button button-primary full-button" type="submit">Create account <span>→</span></button>
+    </form>
+    <p class="auth-footer">Already have an account? <a href="/login">Sign in</a></p>
+  </main>
+  <script src="/public/auth.js" defer></script>
+</body>
+</html>

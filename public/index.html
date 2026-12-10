@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>EasyChat</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="chat-page">
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="/"><span class="brand-mark">e</span><span>easychat</span></a>
+        <button class="icon-button mobile-close" id="close-sidebar" aria-label="Close conversations">×</button>
+      </div>
+      <div class="workspace-label"><span class="workspace-dot"></span> YOUR WORKSPACE</div>
+      <button class="conversation active" id="group-conversation">
+        <span class="conversation-icon group-icon">#</span>
+        <span class="conversation-copy"><strong>Community</strong><small>Everyone is here</small></span>
+        <span class="online-pip"></span>
+      </button>
+      <div class="section-heading"><span>DIRECT MESSAGES</span><button class="icon-button small-icon" id="new-message" title="Start a conversation">＋</button></div>
+      <div class="member-list" id="member-list" aria-label="Members"></div>
+      <div class="sidebar-spacer"></div>
+      <div class="account-card">
+        <div class="avatar avatar-small" id="my-avatar">?</div>
+        <div class="account-copy"><strong id="my-name">Loading…</strong><small id="my-status">Online</small></div>
+        <button class="icon-button account-menu" id="color-toggle" title="Choose accent color" aria-label="Choose accent color">◉</button>
+        <button class="icon-button account-menu" id="theme-toggle" title="Switch theme" aria-label="Switch theme">◐</button>
+        <button class="icon-button account-menu" id="logout" title="Sign out" aria-label="Sign out">↗</button>
+      </div>
+    </aside>
+    <main class="chat-main">
+      <header class="chat-header">
+        <button class="icon-button mobile-menu" id="open-sidebar" aria-label="Open conversations">☰</button>
+        <div class="header-conversation-icon" id="header-icon">#</div>
+        <div class="header-title"><strong id="conversation-title">Community</strong><small id="conversation-subtitle">A place for everyone</small></div>
+        <div class="header-actions">
+          <label class="search-box"><span>⌕</span><input id="search-input" placeholder="Search messages" aria-label="Search messages"><kbd>↵</kbd></label>
+          <button class="icon-button" id="theme-toggle-mobile" title="Switch theme" aria-label="Switch theme">◐</button>
+          <a class="icon-button admin-link hidden" id="admin-link" href="/admin" title="Admin dashboard" aria-label="Admin dashboard">⚙</a>
+        </div>
+      </header>
+      <section class="message-area" id="message-area" aria-live="polite">
+        <div class="welcome-card" id="welcome-card">
+          <div class="welcome-symbol">✳</div>
+          <p class="eyebrow">A LITTLE MORE CONNECTED</p>
+          <h1>Good conversations<br>start here.</h1>
+          <p>Say hello to your community, or choose someone from the sidebar for a private chat.</p>
+          <button class="button button-primary" id="say-hello">Say hello <span>→</span></button>
+        </div>
+        <div class="message-list hidden" id="message-list"></div>
+        <div class="typing-indicator" id="typing-indicator"></div>
+      </section>
+      <div class="reply-preview hidden" id="reply-preview"><span id="reply-copy"></span><button class="icon-button" id="cancel-reply" aria-label="Cancel reply">×</button></div>
+      <form class="composer" id="message-form">
+        <label class="icon-button attach-button" for="file-input" title="Attach file">＋</label>
+        <input id="file-input" type="file" hidden accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <input id="message-input" autocomplete="off" maxlength="4000" placeholder="Message Community…" aria-label="Write a message" disabled>
+        <button type="button" class="emoji-button" id="emoji-button" title="Add emoji" aria-label="Add emoji">☺</button>
+        <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>↑</button>
+      </form>
+      <div class="composer-hint">Be kind. Keep it easy. <span>Messages are visible to the people in this conversation.</span></div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/public/app.js" defer></script>
+</body>
+</html>

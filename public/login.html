@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Sign in · EasyChat</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="/"><span class="brand-mark">e</span><span>easychat</span></a>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Good to see you.</h1>
+    <p class="muted">Sign in to pick up where you left off.</p>
+    <form id="auth-form" data-action="login">
+      <label for="identifier">Username or email</label>
+      <input id="identifier" name="identifier" autocomplete="username" required maxlength="254" autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="button button-primary full-button" type="submit">Sign in <span>→</span></button>
+    </form>
+    <p class="auth-footer">New to EasyChat? <a href="/register">Create an account</a></p>
+  </main>
+  <script src="/public/auth.js" defer></script>
+</body>
+</html>

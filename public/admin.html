@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · EasyChat</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="brand" href="/"><span class="brand-mark">e</span><span>easychat</span></a>
+    <span class="admin-badge">ADMIN CONSOLE</span>
+    <a class="button button-quiet" href="/">← Back to chat</a>
+  </header>
+  <main class="admin-content">
+    <p class="eyebrow">WORKSPACE OVERVIEW</p>
+    <h1>Admin dashboard</h1>
+    <p class="muted">Manage community accounts and keep conversations welcoming.</p>
+    <div class="stats-grid" id="stats-grid"></div>
+    <section class="admin-section">
+      <div class="section-title"><div><h2>Members</h2><p class="muted">Review accounts and manage access.</p></div><button class="button button-quiet" id="refresh-users">Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Member</th><th>Email</th><th>Role</th><th>Joined</th><th>Presence</th><th>Status</th><th></th></tr></thead><tbody id="users-table"></tbody></table></div>
+    </section>
+    <section class="admin-section">
+      <div class="section-title"><div><h2>Recent messages</h2><p class="muted">Remove a message that violates your community guidelines.</p></div><button class="button button-quiet" id="refresh-messages">Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Author</th><th>Conversation</th><th>Message</th><th>Sent</th><th></th></tr></thead><tbody id="messages-table"></tbody></table></div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/public/admin.js" defer></script>
+</body>
+</html>
